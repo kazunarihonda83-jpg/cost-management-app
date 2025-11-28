@@ -655,14 +655,14 @@ function App() {
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification(title, {
         body,
-        icon: '🍽️',
-        badge: '📦'
+        icon: '',
+        badge: ''
       });
     }
   };
 
   const sendOrderNotification = async (order: PurchaseOrder, ingredient: Ingredient, supplier: Supplier) => {
-    const notificationTitle = `📦 発注完了: ${ingredient.name}`;
+    const notificationTitle = ` 発注完了: ${ingredient.name}`;
     const notificationBody = `${supplier.name}様へ ${order.quantity}${ingredient.unit} の発注を送信しました\n配達予定日: ${order.expectedDeliveryDate.toLocaleDateString('ja-JP')}`;
     
     sendDesktopNotification(notificationTitle, notificationBody);
@@ -670,8 +670,8 @@ function App() {
     const emailContent = generateOrderEmail(order, ingredient, supplier);
     
     if (!restaurantSettings.emailjsServiceId || !restaurantSettings.emailjsTemplateId || !restaurantSettings.emailjsPublicKey) {
-      console.warn('⚠️ EmailJS設定が未完了です。設定画面で設定してください。');
-      alert('⚠️ EmailJS設定が未完了です。\n設定画面でEmailJSの情報を入力してください。');
+      console.warn(' EmailJS設定が未完了です。設定画面で設定してください。');
+      alert(' EmailJS設定が未完了です。\n設定画面でEmailJSの情報を入力してください。');
       return;
     }
     
@@ -701,7 +701,7 @@ function App() {
       );
       
       console.log('✅ メール送信成功:', result);
-      alert(`✅ ${supplier.name}へメールを送信しました！\n\n📧 送信先: ${supplier.email}\n🔔 デスクトップ通知も確認してください`);
+      alert(`✅ ${supplier.name}へメールを送信しました！\n\n 送信先: ${supplier.email}\n デスクトップ通知も確認してください`);
     } catch (error) {
       console.error('❌ メール送信失敗:', error);
       alert(`❌ メール送信に失敗しました\n\nエラー: ${error}\n\nEmailJSの設定を確認してください。`);
@@ -1072,68 +1072,44 @@ Email: ${restaurantSettings.email}
           {/* Dashboard Tab */}
           {activeTab === 'dashboard' && (
             <div>
-              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}>
+              <h2 className="text-2xl font-bold mb-6 text-gray-900">
                 ダッシュボード
               </h2>
               
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-                <div style={{ 
-                  background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                  padding: '2rem',
-                  borderRadius: '1rem',
-                  boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                  color: 'white'
-                }}>
-                  <div style={{ fontSize: '0.875rem', opacity: 0.9, marginBottom: '0.5rem' }}>総売上</div>
-                  <div style={{ fontSize: '2.5rem', fontWeight: 'bold' }}>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div className="bg-primary text-white p-8 rounded-xl shadow-card">
+                  <div className="text-sm opacity-90 mb-2">総売上</div>
+                  <div className="text-4xl font-bold">
                     ¥{salesRecords.reduce((sum, r) => sum + r.totalRevenue, 0).toLocaleString()}
                   </div>
                 </div>
 
-                <div style={{ 
-                  background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-                  padding: '2rem',
-                  borderRadius: '1rem',
-                  boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                  color: 'white'
-                }}>
-                  <div style={{ fontSize: '0.875rem', opacity: 0.9, marginBottom: '0.5rem' }}>平均原価率</div>
-                  <div style={{ fontSize: '2.5rem', fontWeight: 'bold' }}>
+                <div className="bg-secondary text-white p-8 rounded-xl shadow-card">
+                  <div className="text-sm opacity-90 mb-2">平均原価率</div>
+                  <div className="text-4xl font-bold">
                     {menus.length > 0 ? (menus.reduce((sum, m) => sum + m.costRate, 0) / menus.length).toFixed(1) : 0}%
                   </div>
                 </div>
 
-                <div style={{ 
-                  background: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-                  padding: '2rem',
-                  borderRadius: '1rem',
-                  boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                  color: 'white'
-                }}>
-                  <div style={{ fontSize: '0.875rem', opacity: 0.9, marginBottom: '0.5rem' }}>登録メニュー</div>
-                  <div style={{ fontSize: '2.5rem', fontWeight: 'bold' }}>
+                <div className="bg-accent-indigo text-white p-8 rounded-xl shadow-card">
+                  <div className="text-sm opacity-90 mb-2">登録メニュー</div>
+                  <div className="text-4xl font-bold">
                     {menus.length}品
                   </div>
                 </div>
 
-                <div style={{ 
-                  background: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-                  padding: '2rem',
-                  borderRadius: '1rem',
-                  boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                  color: 'white'
-                }}>
-                  <div style={{ fontSize: '0.875rem', opacity: 0.9, marginBottom: '0.5rem' }}>在庫アラート</div>
-                  <div style={{ fontSize: '2.5rem', fontWeight: 'bold' }}>
+                <div className="bg-accent-amber text-white p-8 rounded-xl shadow-card">
+                  <div className="text-sm opacity-90 mb-2">在庫アラート</div>
+                  <div className="text-4xl font-bold">
                     {ingredients.filter(i => i.currentStock <= i.minimumStock).length}件
                   </div>
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '1.5rem', marginBottom: '2rem' }}>
-                <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '1rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1.5rem', color: '#1e293b' }}>
-                    🏆 人気メニューランキング
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div className="card">
+                  <h3 className="text-xl font-bold mb-6 text-gray-900">
+                     人気メニューランキング
                   </h3>
                   {calculateMenuRanking().slice(0, 5).map((item, index) => (
                     <div key={item!.menu.id} style={{ 
@@ -1172,9 +1148,9 @@ Email: ${restaurantSettings.email}
                   ))}
                 </div>
 
-                <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '1rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}>
+                <div className="card">
                   <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1.5rem', color: '#1e293b' }}>
-                    ⚠️ 在庫アラート
+                     在庫アラート
                   </h3>
                   {ingredients
                     .filter(i => i.currentStock <= i.minimumStock)
@@ -1222,7 +1198,7 @@ Email: ${restaurantSettings.email}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                 <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}>
-                  📈 売上分析
+                   売上分析
                 </h2>
                 <button
                   onClick={() => setShowSalesForm(true)}
@@ -1481,7 +1457,7 @@ Email: ${restaurantSettings.email}
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '1.5rem' }}>
-                <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '1rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}>
+                <div className="card">
                   <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1.5rem' }}>日別売上</h3>
                   {calculateDailySales().slice(-7).map(day => (
                     <div key={day.date} style={{
@@ -1505,7 +1481,7 @@ Email: ${restaurantSettings.email}
                   ))}
                 </div>
 
-                <div style={{ backgroundColor: 'white', padding: '2rem', borderRadius: '1rem', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}>
+                <div className="card">
                   <h3 style={{ fontSize: '1.25rem', fontWeight: '700', marginBottom: '1.5rem' }}>メニュー別売上</h3>
                   {calculateMenuRanking().map(item => (
                     <div key={item!.menu.id} style={{
@@ -1536,7 +1512,7 @@ Email: ${restaurantSettings.email}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
                 <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}>
-                  🏪 仕入先管理
+                   仕入先管理
                 </h2>
                 <button
                   onClick={() => setShowSupplierForm(true)}
@@ -1726,7 +1702,7 @@ Email: ${restaurantSettings.email}
 
                     <div style={{ fontSize: '0.875rem', color: '#64748b', marginBottom: '1rem' }}>
                       <div>📞 {supplier.phone}</div>
-                      <div>📧 {supplier.email}</div>
+                      <div> {supplier.email}</div>
                     </div>
 
                     <div style={{ display: 'flex', gap: '1rem', marginBottom: '1rem' }}>
@@ -1857,7 +1833,7 @@ Email: ${restaurantSettings.email}
           {activeTab === 'menus' && (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}>🍽️ メニュー管理</h2>
+                <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}> メニュー管理</h2>
                 <button
                   onClick={() => { setShowMenuForm(!showMenuForm); setEditingMenuId(null); setMenuIngredients([]); }}
                   style={{
@@ -1992,7 +1968,7 @@ Email: ${restaurantSettings.email}
           {activeTab === 'recipes' && (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}>📖 レシピ管理</h2>
+                <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}> レシピ管理</h2>
                 <button
                   onClick={() => setShowRecipeForm(!showRecipeForm)}
                   style={{
@@ -2076,8 +2052,8 @@ Email: ${restaurantSettings.email}
                           <div style={{ display: 'flex', gap: '1rem', fontSize: '0.875rem', color: '#6b7280' }}>
                             <span>⏱️ 準備: {recipe.prepTime}分</span>
                             <span>🔥 調理: {recipe.cookTime}分</span>
-                            <span>👥 {recipe.servings}人分</span>
-                            <span>📊 難易度: {recipe.difficulty === 'easy' ? '簡単' : recipe.difficulty === 'medium' ? '普通' : '難しい'}</span>
+                            <span> {recipe.servings}人分</span>
+                            <span> 難易度: {recipe.difficulty === 'easy' ? '簡単' : recipe.difficulty === 'medium' ? '普通' : '難しい'}</span>
                           </div>
                         </div>
                         <button onClick={() => deleteRecipe(recipe.id)} style={{ padding: '0.5rem 1rem', backgroundColor: '#dc2626', color: 'white', border: 'none', borderRadius: '0.5rem', cursor: 'pointer' }}>削除</button>
@@ -2109,7 +2085,7 @@ Email: ${restaurantSettings.email}
           {activeTab === 'staff' && (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
-                <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}>👥 スタッフ管理</h2>
+                <h2 style={{ fontSize: '2rem', fontWeight: 'bold', color: '#1e293b' }}> スタッフ管理</h2>
                 <button
                   onClick={() => setShowStaffForm(!showStaffForm)}
                   style={{
@@ -2189,10 +2165,10 @@ Email: ${restaurantSettings.email}
           {/* Orders Tab */}
           {activeTab === 'orders' && (
             <div>
-              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}>📦 発注管理</h2>
+              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}> 発注管理</h2>
               
               <div style={{ backgroundColor: '#fef3c7', padding: '1rem', borderRadius: '0.75rem', marginBottom: '1.5rem', borderLeft: '4px solid #f59e0b' }}>
-                <h3 style={{ margin: 0, marginBottom: '0.5rem', color: '#92400e' }}>🤖 AI発注提案</h3>
+                <h3 style={{ margin: 0, marginBottom: '0.5rem', color: '#92400e' }}> AI発注提案</h3>
                 <p style={{ margin: 0, fontSize: '0.875rem', color: '#78350f' }}>消費動向から自動的に発注が必要な食材を提案します</p>
               </div>
 
@@ -2223,7 +2199,7 @@ Email: ${restaurantSettings.email}
                                 backgroundColor: suggestion.urgency === 'high' ? '#fee2e2' : suggestion.urgency === 'medium' ? '#fef3c7' : '#d1fae5',
                                 color: suggestion.urgency === 'high' ? '#991b1b' : suggestion.urgency === 'medium' ? '#92400e' : '#065f46'
                               }}>
-                                {suggestion.urgency === 'high' ? '🔴 緊急' : suggestion.urgency === 'medium' ? '🟡 推奨' : '🟢 余裕'}
+                                {suggestion.urgency === 'high' ? ' 緊急' : suggestion.urgency === 'medium' ? ' 推奨' : ' 余裕'}
                               </span>
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', fontSize: '0.875rem', color: '#6b7280' }}>
@@ -2244,8 +2220,8 @@ Email: ${restaurantSettings.email}
                               </div>
                               <div>
                                 <span style={{ fontWeight: '600', color: '#374151' }}>消費傾向:</span> 
-                                {suggestion.consumptionRate.trend === 'increasing' ? ' 📈 増加' : 
-                                 suggestion.consumptionRate.trend === 'decreasing' ? ' 📉 減少' : ' ➡️ 安定'}
+                                {suggestion.consumptionRate.trend === 'increasing' ? '  増加' : 
+                                 suggestion.consumptionRate.trend === 'decreasing' ? '  減少' : '  安定'}
                               </div>
                             </div>
                           </div>
@@ -2352,7 +2328,7 @@ Email: ${restaurantSettings.email}
           {/* Simulator Tab */}
           {activeTab === 'simulator' && (
             <div>
-              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}>💰 価格シミュレーター</h2>
+              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}> 価格シミュレーター</h2>
               
               <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', marginBottom: '1.5rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
                 <h3 style={{ marginBottom: '1rem' }}>価格変更シミュレーション</h3>
@@ -2424,7 +2400,7 @@ Email: ${restaurantSettings.email}
               
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                 <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                  <h3 style={{ marginBottom: '0.75rem' }}>📈 売上データ</h3>
+                  <h3 style={{ marginBottom: '0.75rem' }}> 売上データ</h3>
                   <p style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '1rem' }}>全ての売上記録をCSV形式でエクスポート</p>
                   <button onClick={() => exportData('sales')} style={{ width: '100%', padding: '0.75rem', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '0.5rem', cursor: 'pointer', fontWeight: '600' }}>
                     エクスポート
@@ -2432,7 +2408,7 @@ Email: ${restaurantSettings.email}
                 </div>
                 
                 <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                  <h3 style={{ marginBottom: '0.75rem' }}>📦 在庫データ</h3>
+                  <h3 style={{ marginBottom: '0.75rem' }}> 在庫データ</h3>
                   <p style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '1rem' }}>食材の在庫情報をCSV形式でエクスポート</p>
                   <button onClick={() => exportData('inventory')} style={{ width: '100%', padding: '0.75rem', backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '0.5rem', cursor: 'pointer', fontWeight: '600' }}>
                     エクスポート
@@ -2440,7 +2416,7 @@ Email: ${restaurantSettings.email}
                 </div>
                 
                 <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                  <h3 style={{ marginBottom: '0.75rem' }}>🍽️ メニューデータ</h3>
+                  <h3 style={{ marginBottom: '0.75rem' }}> メニューデータ</h3>
                   <p style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '1rem' }}>メニューと原価情報をCSV形式でエクスポート</p>
                   <button onClick={() => exportData('menus')} style={{ width: '100%', padding: '0.75rem', backgroundColor: '#f59e0b', color: 'white', border: 'none', borderRadius: '0.5rem', cursor: 'pointer', fontWeight: '600' }}>
                     エクスポート
@@ -2448,7 +2424,7 @@ Email: ${restaurantSettings.email}
                 </div>
                 
                 <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                  <h3 style={{ marginBottom: '0.75rem' }}>🏢 仕入先データ</h3>
+                  <h3 style={{ marginBottom: '0.75rem' }}> 仕入先データ</h3>
                   <p style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '1rem' }}>仕入先情報をCSV形式でエクスポート</p>
                   <button onClick={() => exportData('suppliers')} style={{ width: '100%', padding: '0.75rem', backgroundColor: '#8b5cf6', color: 'white', border: 'none', borderRadius: '0.5rem', cursor: 'pointer', fontWeight: '600' }}>
                     エクスポート
@@ -2456,7 +2432,7 @@ Email: ${restaurantSettings.email}
                 </div>
                 
                 <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', gridColumn: 'span 2' }}>
-                  <h3 style={{ marginBottom: '0.75rem' }}>💾 全データ一括</h3>
+                  <h3 style={{ marginBottom: '0.75rem' }}> 全データ一括</h3>
                   <p style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '1rem' }}>全てのデータをまとめてCSV形式でエクスポート</p>
                   <button onClick={() => exportData('all')} style={{ width: '100%', padding: '0.75rem', backgroundColor: '#dc2626', color: 'white', border: 'none', borderRadius: '0.5rem', cursor: 'pointer', fontWeight: '600' }}>
                     全データをエクスポート
@@ -2469,7 +2445,7 @@ Email: ${restaurantSettings.email}
           {/* Alerts Tab */}
           {activeTab === 'alerts' && (
             <div>
-              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}>🔔 アラート・通知</h2>
+              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}> アラート・通知</h2>
               
               <div style={{ display: 'grid', gap: '1rem' }}>
                 {alerts.length === 0 ? (
@@ -2490,7 +2466,7 @@ Email: ${restaurantSettings.email}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                         <span style={{ fontSize: '1.5rem' }}>
-                          {alert.type === 'warning' ? '⚠️' : alert.type === 'info' ? 'ℹ️' : '✅'}
+                          {alert.type === 'warning' ? '' : alert.type === 'info' ? 'ℹ️' : '✅'}
                         </span>
                         <p style={{ margin: 0, flex: 1 }}>{alert.message}</p>
                       </div>
@@ -2504,10 +2480,10 @@ Email: ${restaurantSettings.email}
           {/* Settings Tab */}
           {activeTab === 'settings' && (
             <div>
-              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}>⚙️ 設定</h2>
+              <h2 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '1.5rem', color: '#1e293b' }}> 設定</h2>
               
               <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', marginBottom: '1.5rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                <h3 style={{ marginBottom: '1rem' }}>🏢 レストラン情報</h3>
+                <h3 style={{ marginBottom: '1rem' }}> レストラン情報</h3>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                   <input
                     type="text"
@@ -2548,7 +2524,7 @@ Email: ${restaurantSettings.email}
               </div>
 
               <div style={{ backgroundColor: 'white', padding: '1.5rem', borderRadius: '1rem', marginBottom: '1.5rem', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                <h3 style={{ marginBottom: '1rem' }}>📧 EmailJS設定</h3>
+                <h3 style={{ marginBottom: '1rem' }}> EmailJS設定</h3>
                 <div style={{ backgroundColor: '#eff6ff', padding: '1rem', borderRadius: '0.5rem', marginBottom: '1rem', borderLeft: '4px solid #3b82f6' }}>
                   <p style={{ margin: 0, fontSize: '0.875rem', color: '#1e40af' }}>
                     <strong>📝 設定方法:</strong> EmailJSアカウントを作成し、以下の情報を入力してください。<br/>
@@ -2581,14 +2557,14 @@ Email: ${restaurantSettings.email}
                 {(!restaurantSettings.emailjsServiceId || !restaurantSettings.emailjsTemplateId || !restaurantSettings.emailjsPublicKey) && (
                   <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#fef3c7', borderRadius: '0.5rem', borderLeft: '4px solid #f59e0b' }}>
                     <p style={{ margin: 0, fontSize: '0.875rem', color: '#92400e' }}>
-                      ⚠️ EmailJS設定が未完了です。発注メール送信機能を使用するには設定が必要です。
+                       EmailJS設定が未完了です。発注メール送信機能を使用するには設定が必要です。
                     </p>
                   </div>
                 )}
               </div>
 
               <button onClick={saveSettings} style={{ width: '100%', padding: '1rem', backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '0.75rem', cursor: 'pointer', fontWeight: '600', fontSize: '1rem' }}>
-                💾 設定を保存
+                 設定を保存
               </button>
             </div>
           )}
