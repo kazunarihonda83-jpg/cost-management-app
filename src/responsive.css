@@ -1,0 +1,259 @@
+/* レスポンシブデザイン用CSS */
+
+/* デフォルト（モバイルファースト） */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* レスポンシブコンテナ */
+.responsive-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem;
+}
+
+/* レスポンシブグリッド */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* ヘッダー */
+.app-header {
+  padding: 1rem !important;
+}
+
+.app-header h1 {
+  font-size: 1.25rem !important;
+}
+
+.app-header p {
+  font-size: 0.75rem !important;
+}
+
+/* サイドバー */
+.sidebar {
+  width: 100% !important;
+  position: relative !important;
+}
+
+.sidebar nav button {
+  padding: 0.75rem !important;
+  font-size: 0.875rem !important;
+}
+
+/* メインコンテンツ */
+.main-content {
+  padding: 0.75rem !important;
+}
+
+/* カード */
+.card {
+  padding: 1rem !important;
+}
+
+/* テーブル */
+.responsive-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.responsive-table table {
+  min-width: 600px;
+}
+
+/* フォーム */
+.responsive-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.responsive-form input,
+.responsive-form select,
+.responsive-form textarea {
+  font-size: 16px !important; /* iOS zoom prevention */
+}
+
+/* ボタン */
+.responsive-button {
+  padding: 0.75rem 1rem !important;
+  font-size: 0.875rem !important;
+  width: 100%;
+}
+
+/* タブレット以上（768px以上） */
+@media (min-width: 768px) {
+  .responsive-container {
+    padding: 1.5rem;
+  }
+
+  .responsive-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .app-header {
+    padding: 1.5rem !important;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem !important;
+  }
+
+  .app-header p {
+    font-size: 0.875rem !important;
+  }
+
+  .sidebar {
+    width: 16rem !important;
+  }
+
+  .sidebar nav button {
+    padding: 1rem !important;
+    font-size: 0.938rem !important;
+  }
+
+  .main-content {
+    padding: 1.5rem !important;
+  }
+
+  .card {
+    padding: 1.5rem !important;
+  }
+
+  .responsive-form {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .responsive-button {
+    width: auto;
+  }
+}
+
+/* デスクトップ（1024px以上） */
+@media (min-width: 1024px) {
+  .responsive-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .responsive-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.875rem !important;
+  }
+
+  .app-header p {
+    font-size: 0.875rem !important;
+  }
+
+  .sidebar {
+    width: 18rem !important;
+  }
+
+  .main-content {
+    padding: 2rem !important;
+  }
+
+  .responsive-form {
+    gap: 1.5rem;
+  }
+}
+
+/* 大画面（1440px以上） */
+@media (min-width: 1440px) {
+  .responsive-container {
+    max-width: 1536px;
+  }
+
+  .responsive-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* モバイル用のユーティリティクラス */
+.mobile-hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mobile-hidden {
+    display: block;
+  }
+}
+
+.desktop-hidden {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .desktop-hidden {
+    display: none;
+  }
+}
+
+/* スクロール可能なテーブル */
+.table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -0.75rem;
+  padding: 0 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .table-wrapper {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* タッチフレンドリーなボタン */
+button, a {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (min-width: 1024px) {
+  button, a {
+    min-height: auto;
+    min-width: auto;
+  }
+}
+
+/* レスポンシブなモーダル/フォーム */
+.modal-content {
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+}
+
+@media (min-width: 768px) {
+  .modal-content {
+    max-width: 600px;
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .modal-content {
+    max-width: 800px;
+    padding: 2rem;
+  }
+}
