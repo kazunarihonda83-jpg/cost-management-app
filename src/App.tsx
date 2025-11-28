@@ -897,7 +897,14 @@ Email: ${restaurantSettings.email}
     const recipe: Recipe = {
       id: Date.now().toString(),
       menuId: newRecipe.menuId,
-      steps: recipeSteps.filter(step => step.description.trim() !== ''),
+      steps: recipeSteps
+        .filter(step => step.description.trim() !== '')
+        .map((step, index) => ({
+          id: `step-${Date.now()}-${index}`,
+          order: index + 1,
+          description: step.description,
+          duration: step.duration
+        })),
       prepTime: newRecipe.prepTime,
       cookTime: newRecipe.cookTime,
       difficulty: newRecipe.difficulty,
