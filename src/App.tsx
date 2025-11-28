@@ -1006,21 +1006,21 @@ Email: ${restaurantSettings.email}
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="bg-gradient-to-br from-accent-purple to-accent-indigo text-white p-6 shadow-md">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <header className="bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
           <div>
-            <h1 className="text-3xl font-bold mb-1 flex items-center gap-2">
-              <UtensilsCrossed className="w-8 h-8" />
+            <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+              <UtensilsCrossed className="w-7 h-7 text-primary" />
               原価率管理システム
             </h1>
-            <p className="text-sm opacity-90">
+            <p className="text-sm text-gray-600 mt-1">
               飲食店経営を最適化するプロフェッショナルツール
             </p>
           </div>
           {alerts.length > 0 && (
             <button
               onClick={() => setActiveTab('alerts')}
-              className="relative px-6 py-3 bg-white/20 border-2 border-white/30 rounded-full text-white cursor-pointer font-semibold backdrop-blur-lg hover:bg-white/30 transition-colors duration-200 flex items-center gap-2"
+              className="px-5 py-2.5 bg-accent-red text-white rounded-lg font-medium hover:bg-red-600 transition-colors duration-200 flex items-center gap-2"
             >
               <Bell className="w-5 h-5" />
               通知 ({alerts.length})
@@ -1053,10 +1053,10 @@ Email: ${restaurantSettings.email}
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as any)}
-                    className={`w-full text-left p-4 rounded-xl border-none cursor-pointer font-medium text-[15px] transition-all duration-200 flex items-center gap-3 ${
+                    className={`w-full text-left p-3 rounded-lg border-none cursor-pointer font-medium text-sm transition-all duration-200 flex items-center gap-3 ${
                       isActive 
-                        ? 'bg-purple-50 text-accent-purple font-semibold' 
-                        : 'text-gray-600 hover:bg-gray-50'
+                        ? 'bg-primary text-white font-semibold' 
+                        : 'text-gray-700 hover:bg-gray-100'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -1077,30 +1077,42 @@ Email: ${restaurantSettings.email}
               </h2>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-                <div className="bg-primary text-white p-8 rounded-xl shadow-card">
-                  <div className="text-sm opacity-90 mb-2">総売上</div>
-                  <div className="text-4xl font-bold">
+                <div className="bg-white border border-gray-200 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm font-medium text-gray-600">総売上</div>
+                    <TrendingUp className="w-5 h-5 text-primary" />
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">
                     ¥{salesRecords.reduce((sum, r) => sum + r.totalRevenue, 0).toLocaleString()}
                   </div>
                 </div>
 
-                <div className="bg-secondary text-white p-8 rounded-xl shadow-card">
-                  <div className="text-sm opacity-90 mb-2">平均原価率</div>
-                  <div className="text-4xl font-bold">
+                <div className="bg-white border border-gray-200 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm font-medium text-gray-600">平均原価率</div>
+                    <DollarSign className="w-5 h-5 text-secondary" />
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">
                     {menus.length > 0 ? (menus.reduce((sum, m) => sum + m.costRate, 0) / menus.length).toFixed(1) : 0}%
                   </div>
                 </div>
 
-                <div className="bg-accent-indigo text-white p-8 rounded-xl shadow-card">
-                  <div className="text-sm opacity-90 mb-2">登録メニュー</div>
-                  <div className="text-4xl font-bold">
+                <div className="bg-white border border-gray-200 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm font-medium text-gray-600">登録メニュー</div>
+                    <UtensilsCrossed className="w-5 h-5 text-accent-indigo" />
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">
                     {menus.length}品
                   </div>
                 </div>
 
-                <div className="bg-accent-amber text-white p-8 rounded-xl shadow-card">
-                  <div className="text-sm opacity-90 mb-2">在庫アラート</div>
-                  <div className="text-4xl font-bold">
+                <div className="bg-white border border-gray-200 p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="text-sm font-medium text-gray-600">在庫アラート</div>
+                    <AlertTriangle className="w-5 h-5 text-accent-amber" />
+                  </div>
+                  <div className="text-3xl font-bold text-gray-900">
                     {ingredients.filter(i => i.currentStock <= i.minimumStock).length}件
                   </div>
                 </div>
@@ -1202,18 +1214,10 @@ Email: ${restaurantSettings.email}
                 </h2>
                 <button
                   onClick={() => setShowSalesForm(true)}
-                  style={{
-                    padding: '0.75rem 1.5rem',
-                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '0.75rem',
-                    cursor: 'pointer',
-                    fontWeight: '600',
-                    fontSize: '0.938rem'
-                  }}
+                  className="btn-primary"
                 >
-                  ➕ 売上記録を追加
+                  <TrendingUp className="w-5 h-5" />
+                  売上記録を追加
                 </button>
               </div>
 
@@ -1279,34 +1283,16 @@ Email: ${restaurantSettings.email}
                       </select>
                     </div>
 
-                    <div style={{ display: 'flex', gap: '1rem' }}>
+                    <div className="flex gap-4">
                       <button
                         onClick={addSalesRecord}
-                        style={{
-                          flex: 1,
-                          padding: '0.75rem',
-                          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                          color: 'white',
-                          border: 'none',
-                          borderRadius: '0.5rem',
-                          cursor: 'pointer',
-                          fontWeight: '600'
-                        }}
+                        className="btn-primary flex-1"
                       >
                         追加
                       </button>
                       <button
                         onClick={() => setShowSalesForm(false)}
-                        style={{
-                          flex: 1,
-                          padding: '0.75rem',
-                          backgroundColor: '#e2e8f0',
-                          color: '#475569',
-                          border: 'none',
-                          borderRadius: '0.5rem',
-                          cursor: 'pointer',
-                          fontWeight: '600'
-                        }}
+                        className="btn-secondary flex-1"
                       >
                         キャンセル
                       </button>
@@ -1516,18 +1502,10 @@ Email: ${restaurantSettings.email}
                 </h2>
                 <button
                   onClick={() => setShowSupplierForm(true)}
-                  style={{
-                    padding: '0.75rem 1.5rem',
-                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                    color: 'white',
-                    border: 'none',
-                    borderRadius: '0.75rem',
-                    cursor: 'pointer',
-                    fontWeight: '600',
-                    fontSize: '0.938rem'
-                  }}
+                  className="btn-primary"
                 >
-                  ➕ 仕入先を追加
+                  <Store className="w-5 h-5" />
+                  仕入先を追加
                 </button>
               </div>
 
@@ -1637,34 +1615,16 @@ Email: ${restaurantSettings.email}
                       </div>
                     </div>
 
-                    <div style={{ display: 'flex', gap: '1rem' }}>
+                    <div className="flex gap-4">
                       <button
                         onClick={addSupplier}
-                        style={{
-                          flex: 1,
-                          padding: '0.75rem',
-                          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                          color: 'white',
-                          border: 'none',
-                          borderRadius: '0.5rem',
-                          cursor: 'pointer',
-                          fontWeight: '600'
-                        }}
+                        className="btn-primary flex-1"
                       >
                         追加
                       </button>
                       <button
                         onClick={() => setShowSupplierForm(false)}
-                        style={{
-                          flex: 1,
-                          padding: '0.75rem',
-                          backgroundColor: '#e2e8f0',
-                          color: '#475569',
-                          border: 'none',
-                          borderRadius: '0.5rem',
-                          cursor: 'pointer',
-                          fontWeight: '600'
-                        }}
+                        className="btn-secondary flex-1"
                       >
                         キャンセル
                       </button>
