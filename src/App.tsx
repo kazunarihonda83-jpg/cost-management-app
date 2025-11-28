@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { 
+  LayoutDashboard, TrendingUp, Store, ShoppingCart, UtensilsCrossed,
+  BookOpen, Users, Package, DollarSign, Download, Bell, Settings,
+  AlertTriangle, CheckCircle, Info
+} from 'lucide-react';
 
 // 型定義
 interface Ingredient {
@@ -1000,110 +1005,70 @@ Email: ${restaurantSettings.email}
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9' }}>
-      <header style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        color: 'white',
-        padding: '1.5rem',
-        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
-      }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div className="min-h-screen bg-gray-50">
+      <header className="bg-gradient-to-br from-accent-purple to-accent-indigo text-white p-6 shadow-md">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
           <div>
-            <h1 style={{ fontSize: '1.875rem', fontWeight: 'bold', marginBottom: '0.25rem' }}>
-              🍽️ 原価率管理システム
+            <h1 className="text-3xl font-bold mb-1 flex items-center gap-2">
+              <UtensilsCrossed className="w-8 h-8" />
+              原価率管理システム
             </h1>
-            <p style={{ fontSize: '0.875rem', opacity: 0.9 }}>
+            <p className="text-sm opacity-90">
               飲食店経営を最適化するプロフェッショナルツール
             </p>
           </div>
           {alerts.length > 0 && (
             <button
               onClick={() => setActiveTab('alerts')}
-              style={{
-                position: 'relative',
-                padding: '0.75rem 1.5rem',
-                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                border: '2px solid rgba(255, 255, 255, 0.3)',
-                borderRadius: '9999px',
-                color: 'white',
-                cursor: 'pointer',
-                fontWeight: '600',
-                backdropFilter: 'blur(10px)'
-              }}
+              className="relative px-6 py-3 bg-white/20 border-2 border-white/30 rounded-full text-white cursor-pointer font-semibold backdrop-blur-lg hover:bg-white/30 transition-colors duration-200 flex items-center gap-2"
             >
-              🔔 通知 ({alerts.length})
+              <Bell className="w-5 h-5" />
+              通知 ({alerts.length})
             </button>
           )}
         </div>
       </header>
 
-      <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'flex', gap: '1.5rem', padding: '1.5rem' }}>
-        <aside style={{ 
-          width: '280px', 
-          flexShrink: 0
-        }}>
-          <div style={{
-            backgroundColor: 'white',
-            borderRadius: '1rem',
-            padding: '1rem',
-            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
-            position: 'sticky',
-            top: '1.5rem'
-          }}>
-            <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <div className="max-w-7xl mx-auto flex gap-6 p-6">
+        <aside className="w-72 flex-shrink-0">
+          <div className="bg-white rounded-xl p-4 shadow-card sticky top-6">
+            <nav className="flex flex-col gap-2">
               {[
-                { id: 'dashboard', icon: '📊', label: 'ダッシュボード' },
-                { id: 'sales', icon: '📈', label: '売上分析' },
-                { id: 'suppliers', icon: '🏪', label: '仕入先管理' },
-                { id: 'ingredients', icon: '🛒', label: '食材管理' },
-                { id: 'menus', icon: '🍽️', label: 'メニュー管理' },
-                { id: 'recipes', icon: '📖', label: 'レシピ管理' },
-                { id: 'staff', icon: '👥', label: 'スタッフ管理' },
-                { id: 'orders', icon: '📦', label: '発注管理' },
-                { id: 'simulator', icon: '💰', label: '価格シミュレーター' },
-                { id: 'export', icon: '💾', label: 'データエクスポート' },
-                { id: 'alerts', icon: '🔔', label: `アラート${alerts.length > 0 ? ` (${alerts.length})` : ''}` },
-                { id: 'settings', icon: '⚙️', label: '設定' },
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  style={{
-                    width: '100%',
-                    textAlign: 'left',
-                    padding: '1rem',
-                    backgroundColor: activeTab === tab.id ? '#ede9fe' : 'transparent',
-                    color: activeTab === tab.id ? '#6b21a8' : '#475569',
-                    border: 'none',
-                    borderRadius: '0.75rem',
-                    cursor: 'pointer',
-                    fontWeight: activeTab === tab.id ? '600' : '500',
-                    fontSize: '0.938rem',
-                    transition: 'all 0.2s',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '0.75rem'
-                  }}
-                  onMouseEnter={(e) => {
-                    if (activeTab !== tab.id) {
-                      e.currentTarget.style.backgroundColor = '#f8fafc';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (activeTab !== tab.id) {
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                    }
-                  }}
-                >
-                  <span style={{ fontSize: '1.25rem' }}>{tab.icon}</span>
-                  <span>{tab.label}</span>
-                </button>
-              ))}
+                { id: 'dashboard', icon: LayoutDashboard, label: 'ダッシュボード' },
+                { id: 'sales', icon: TrendingUp, label: '売上分析' },
+                { id: 'suppliers', icon: Store, label: '仕入先管理' },
+                { id: 'ingredients', icon: ShoppingCart, label: '食材管理' },
+                { id: 'menus', icon: UtensilsCrossed, label: 'メニュー管理' },
+                { id: 'recipes', icon: BookOpen, label: 'レシピ管理' },
+                { id: 'staff', icon: Users, label: 'スタッフ管理' },
+                { id: 'orders', icon: Package, label: '発注管理' },
+                { id: 'simulator', icon: DollarSign, label: '価格シミュレーター' },
+                { id: 'export', icon: Download, label: 'データエクスポート' },
+                { id: 'alerts', icon: Bell, label: `アラート${alerts.length > 0 ? ` (${alerts.length})` : ''}` },
+                { id: 'settings', icon: Settings, label: '設定' },
+              ].map(tab => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id as any)}
+                    className={`w-full text-left p-4 rounded-xl border-none cursor-pointer font-medium text-[15px] transition-all duration-200 flex items-center gap-3 ${
+                      isActive 
+                        ? 'bg-purple-50 text-accent-purple font-semibold' 
+                        : 'text-gray-600 hover:bg-gray-50'
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
             </nav>
           </div>
         </aside>
 
-        <main style={{ flex: 1 }}>
+        <main className="flex-1">
           {/* Dashboard Tab */}
           {activeTab === 'dashboard' && (
             <div>
