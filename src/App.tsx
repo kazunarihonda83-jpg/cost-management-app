@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { 
   LayoutDashboard, TrendingUp, Store, ShoppingCart, UtensilsCrossed,
   BookOpen, Users, Package, DollarSign, Download, Bell, Settings,
-  AlertTriangle, CheckCircle, Info
+  AlertTriangle
 } from 'lucide-react';
 
 // 型定義
@@ -224,7 +224,7 @@ function App() {
     },
   ]);
 
-  const [supplierPrices, setSupplierPrices] = useState<SupplierPrice[]>([
+  const [supplierPrices] = useState<SupplierPrice[]>([
     { supplierId: '1', ingredientId: '1', price: 280, unit: 'kg', minimumOrder: 5, leadTime: 2 },
     { supplierId: '2', ingredientId: '1', price: 300, unit: 'kg', minimumOrder: 3, leadTime: 1 },
     { supplierId: '1', ingredientId: '2', price: 1450, unit: 'kg', minimumOrder: 2, leadTime: 3 },
@@ -335,7 +335,7 @@ function App() {
     assignedMenus: [] as string[]
   });
 
-  const [viewingRecipeId, setViewingRecipeId] = useState<string | null>(null);
+  // const [viewingRecipeId, setViewingRecipeId] = useState<string | null>(null);
   
   const [showMenuForm, setShowMenuForm] = useState(false);
   const [newMenu, setNewMenu] = useState({
@@ -645,11 +645,11 @@ function App() {
       .sort((a, b) => a.daysUntilStockout - b.daysUntilStockout);
   };
 
-  const requestNotificationPermission = async () => {
-    if ('Notification' in window && Notification.permission === 'default') {
-      await Notification.requestPermission();
-    }
-  };
+  // const requestNotificationPermission = async () => {
+  //   if ('Notification' in window && Notification.permission === 'default') {
+  //     await Notification.requestPermission();
+  //   }
+  // };
 
   const sendDesktopNotification = (title: string, body: string) => {
     if ('Notification' in window && Notification.permission === 'granted') {
@@ -760,38 +760,38 @@ Email: ${restaurantSettings.email}
     };
   };
 
-  const openMenuIngredientsEditor = (menuId: string) => {
-    const menu = menus.find(m => m.id === menuId);
-    if (menu) {
-      setEditingMenuId(menuId);
-      setMenuIngredients([...menu.ingredients]);
-    }
-  };
+  // const openMenuIngredientsEditor = (menuId: string) => {
+  //   const menu = menus.find(m => m.id === menuId);
+  //   if (menu) {
+  //     setEditingMenuId(menuId);
+  //     setMenuIngredients([...menu.ingredients]);
+  //   }
+  // };
 
-  const saveMenuIngredients = () => {
-    if (!editingMenuId) return;
-    
-    setMenus(menus.map(menu => {
-      if (menu.id !== editingMenuId) return menu;
-      
-      const cost = menuIngredients.reduce((total, mi) => {
-        const ingredient = ingredients.find(i => i.id === mi.ingredientId);
-        return total + (ingredient ? ingredient.unitPrice * mi.quantity : 0);
-      }, 0);
-      
-      const costRate = (cost / menu.sellingPrice) * 100;
-      
-      return {
-        ...menu,
-        ingredients: menuIngredients,
-        cost,
-        costRate
-      };
-    }));
-    
-    setEditingMenuId(null);
-    setMenuIngredients([]);
-  };
+  // const saveMenuIngredients = () => {
+  //   if (!editingMenuId) return;
+  //   
+  //   setMenus(menus.map(menu => {
+  //     if (menu.id !== editingMenuId) return menu;
+  //     
+  //     const cost = menuIngredients.reduce((total, mi) => {
+  //       const ingredient = ingredients.find(i => i.id === mi.ingredientId);
+  //       return total + (ingredient ? ingredient.unitPrice * mi.quantity : 0);
+  //     }, 0);
+  //     
+  //     const costRate = (cost / menu.sellingPrice) * 100;
+  //     
+  //     return {
+  //       ...menu,
+  //       ingredients: menuIngredients,
+  //       cost,
+  //       costRate
+  //     };
+  //   }));
+  //   
+  //   setEditingMenuId(null);
+  //   setMenuIngredients([]);
+  // };
 
   const addStaff = () => {
     if (!newStaff.name || !newStaff.email) return;
@@ -2021,7 +2021,7 @@ Email: ${restaurantSettings.email}
                       
                       <h4 style={{ marginBottom: '0.75rem', fontSize: '0.938rem' }}>調理手順</h4>
                       <ol style={{ marginLeft: '1.5rem', marginBottom: '1rem' }}>
-                        {recipe.steps.map((step, index) => (
+                        {recipe.steps.map((step) => (
                           <li key={step.id} style={{ marginBottom: '0.5rem', color: '#374151' }}>
                             {step.description} <span style={{ color: '#9ca3af', fontSize: '0.813rem' }}>({step.duration}分)</span>
                           </li>
